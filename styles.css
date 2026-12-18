@@ -1,0 +1,245 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+
+    background: radial-gradient(
+        ellipse at 50% 70%,
+        #203b50,
+        #0b1425 55%,
+        #03060d
+    );
+}
+
+.tree {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    filter: drop-shadow(0 15px 25px #0006);
+}
+.branch {
+    background: linear-gradient(
+        110deg,
+        #063b28,
+        #198754 45%,
+        #0b5437 55%,
+        #032c20
+    );
+
+    clip-path: polygon(
+        50% 0%,
+        78% 45%,
+        68% 42%,
+        90% 75%,
+        79% 71%,
+        100% 100%,
+        0% 100%,
+        21% 71%,
+        10% 75%,
+        32% 42%,
+        22% 45%
+    );
+}
+
+#head {
+    width: 180px;
+    height: 160px;
+    z-index: 3;
+}
+
+#middle {
+    width: 280px;
+    height: 190px;
+    margin-top: -85px;
+    z-index: 2;
+}
+
+#low {
+    width: 380px;
+    height: 220px;
+    margin-top: -105px;
+    z-index: 1;
+}
+
+.trunk {
+    width: 55px;
+    height: 65px;
+
+    background: linear-gradient(
+        90deg,
+        #392217,
+        #805334,
+        #392217
+    );
+
+    border-radius: 0 0 8px 8px;
+}
+
+.ball {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+
+    width: 23px;
+    height: 23px;
+
+    border-radius: 50%;
+    z-index: 5;
+
+    background: radial-gradient(
+        circle at 30% 25%,
+        white,
+        var(--color) 25%,
+        var(--color) 50%,
+        #000 130%
+    );
+
+    box-shadow: 0 0 12px var(--color);
+}
+
+.ball::before {
+    content: "";
+    position: absolute;
+    width: 7px;
+    height: 5px;
+    background: #d6bd83;
+    top: -4px;
+    left: 8px;
+    border-radius: 2px;
+}
+
+.red {
+    --color: #ff304f;
+}
+
+.gold {
+    --color: #ffcb45;
+}
+
+.blue {
+    --color: #36baff;
+}
+
+.garland {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) rotate(-8deg);
+
+    height: 35px;
+    border-bottom: 4px dotted #ffe5a0;
+    border-radius: 50%;
+
+    filter: drop-shadow(0 0 5px gold);
+    z-index: 4;
+
+    animation: twinkle 2s infinite alternate;
+}
+
+.g1 {
+    top: 26%;
+    width: 100px;
+}
+
+.g2 {
+    top: 47%;
+    width: 190px;
+    animation-delay: 0.5s;
+}
+
+.g3 {
+    top: 68%;
+    width: 280px;
+    animation-delay: 1s;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.4;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.snow {
+    position: fixed;
+    inset: -300px 0 0;
+    pointer-events: none;
+
+    background-image:
+        radial-gradient(3px 3px at 40px 60px, white 90%, transparent),
+        radial-gradient(2px 2px at 100px 150px, white 90%, transparent),
+        radial-gradient(4px 4px at 180px 80px, white 90%, transparent),
+        radial-gradient(2px 2px at 250px 220px, white 90%, transparent),
+        radial-gradient(3px 3px at 300px 120px, white 90%, transparent);
+
+    background-size: 350px 300px;
+
+    opacity: 0.65;
+    animation: snowfall 8s linear infinite;
+}
+
+@keyframes snowfall {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(300px);
+    }
+}
+.ground {
+    position: absolute;
+    top: calc(50% + 205px);
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 500px;
+    height: 70px;
+
+    background: radial-gradient(
+        ellipse,
+        #dceeff,
+        #8ca9c4 45%,
+        transparent 70%
+    );
+
+    border-radius: 50%;
+    opacity: 0.7;
+}
+
+.tree::before {
+    content: "Я";
+    position: absolute;
+    top: -40px;
+    background: red;
+    color: white;
+    font: bold 40px Arial;
+    border-radius: 50%;
+    width: 60px;
+    line-height: 60px;
+    text-align: center;
+    z-index: 10;
+    animation: glow 1s infinite alternate;
+}
+
+@keyframes glow {
+    to {
+        box-shadow: 0 0 40px red;
+    }
+}
+
+.tree {
+    -webkit-box-reflect: below 5px linear-gradient(transparent 60%, #0005);
+}
